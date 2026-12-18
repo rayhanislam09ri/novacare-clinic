@@ -98,3 +98,4 @@ function renderBookingOptions(){
 }
 function renderSite(){applySettings();renderServices();renderDeptFilter();renderDoctors();renderPackages();renderFaqs();renderBookingOptions()}
 applySettings();
+renderServices();
