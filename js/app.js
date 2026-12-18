@@ -195,6 +195,37 @@ function initAdmin(){
   else $("#adminLoginError").textContent="Wrong password. Try again."});
 }
 
+function doctorForm(d){
+ return `<form class="admin-form" id="doctorForm">
+  <input type="hidden" name="id" value="${d?esc(d.id):""}">
+  <label>Name<input name="name" required value="${d?esc(d.name):""}" placeholder="Dr. …"></label>
+  <label>Department<input name="dept" required value="${d?esc(d.dept):""}" placeholder="Medicine"></label>
+  <label>Degree<input name="degree" required value="${d?esc(d.degree):""}" placeholder="MBBS, …"></label>
+  <label>Experience (yrs)<input name="exp" type="number" min="0" value="${d?esc(d.exp):""}"></label>
+  <label>Fee (৳)<input name="fee" type="number" min="0" required value="${d?esc(d.fee):""}"></label>
+  <label>Days<input name="days" required value="${d?esc(d.days):""}" placeholder="Sat–Thu"></label>
+  <label>Time<input name="time" required value="${d?esc(d.time):""}" placeholder="5 PM – 9 PM"></label>
+  <label class="wide">Bio<input name="bio" value="${d?esc(d.bio):""}" placeholder="Short introduction"></label>
+  <button class="btn primary" type="submit">${d?"Save Doctor":"Add Doctor"}</button></form>`;
+}
+function renderAdminDoctors(editId){
+ const g=$("#adminDoctors");if(!g)return;
+ const editing=doctors.find(d=>d.id===editId);
+ g.innerHTML=doctorForm(editing)+(doctors.length?`<div class="table-wrap"><table><thead><tr><th>Doctor</th><th>Department</th><th>Chamber</th><th>Fee</th><th>Action</th></tr></thead>
+ <tbody>${doctors.map(d=>`<tr><td>${esc(d.name)}<br><small>${esc(d.degree)}</small></td><td>${esc(d.dept)}</td>
+ <td>${esc(d.days)} · ${esc(d.time)}</td><td>${taka(d.fee)}</td>
+ <td><div class="row-actions"><button class="btn ghost sm" data-doc-edit="${esc(d.id)}">Edit</button>
+ <button class="btn danger sm" data-doc-del="${esc(d.id)}">Delete</button></div></td></tr>`).join("")}</tbody></table></div>`
+ :`<p class="empty">No doctors yet.</p>`);
+ $("#doctorForm").addEventListener("submit",e=>{e.preventDefault();const fd=new FormData(e.target);
+  const rec={id:fd.get("id")||uid("d"),name:String(fd.get("name")).trim(),dept:String(fd.get("dept")).trim(),
+   degree:String(fd.get("degree")).trim(),exp:Number(fd.get("exp")||0),fee:Number(fd.get("fee")||0),
+   days:String(fd.get("days")).trim(),time:String(fd.get("time")).trim(),bio:String(fd.get("bio")||"").trim()};
+  const i=doctors.findIndex(d=>d.id===rec.id);if(i>=0)doctors[i]=rec;else doctors.push(rec);
+  saveAll();renderAdmin();toast("Doctor saved")});
+ $$("[data-doc-edit]").forEach(b=>b.onclick=()=>renderAdminDoctors(b.dataset.docEdit));
+ $$("[data-doc-del]").forEach(b=>b.onclick=()=>{doctors=doctors.filter(d=>d.id!==b.dataset.docDel);saveAll();renderAdmin();toast("Doctor deleted")});
+}
 
 
 function initChrome(){
