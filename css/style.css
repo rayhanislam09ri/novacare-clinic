@@ -91,6 +91,19 @@ input:focus,select:focus,textarea:focus{border-color:var(--teal2);outline:none;b
 .price-card .btn{margin-top:auto}
 
 
+.booking-grid{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:start}
+.check-list{list-style:none;display:grid;gap:10px;margin-top:22px;font-weight:600}
+.check-list li::before{content:"✓ ";color:var(--teal2);font-weight:800}
+.form{padding:30px;display:grid;gap:16px}
+.form label{display:grid;gap:6px;font-weight:700;font-size:.93rem}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.form-error{color:var(--red);font-weight:600;min-height:1.2em}
+.serial-card{padding:22px;margin-top:26px;border-color:var(--teal2);background:var(--mint)}
+.serial-card strong{font-size:1.4rem;color:var(--teal)}
+.faq-item{border:1px solid var(--line);border-radius:14px;background:#fff;margin-bottom:12px;overflow:hidden}
+.faq-q{width:100%;text-align:left;background:none;border:0;font:inherit;font-weight:700;padding:18px 22px;cursor:pointer;display:flex;justify-content:space-between;gap:16px}
+.faq-a{padding:0 22px 18px;color:var(--muted)}
+
 
 
 

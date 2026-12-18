@@ -120,4 +120,5 @@ renderServices();
 renderDeptFilter();
 renderDoctors();
 renderPackages();
+renderBookingOptions();
 initChrome();

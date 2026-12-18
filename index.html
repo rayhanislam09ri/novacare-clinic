@@ -96,6 +96,33 @@
 </section>
 
 
+<section class="section tint" id="booking">
+  <div class="wrap booking-grid">
+    <div class="reveal">
+      <p class="eyebrow">Online Appointment</p><h2>Book your serial in a minute</h2>
+      <p class="lead-sm">Fill the form and get a serial number instantly. Please arrive 10 minutes before your slot with previous prescriptions and reports.</p>
+      <ul class="check-list">
+        <li>No advance payment — pay at the front desk</li>
+        <li>Cash, card and mobile banking (bKash / Nagad / Rocket)</li>
+        <li>Need to change time? Call <span data-phone>+880 1700-000000</span></li>
+      </ul>
+      <div class="card serial-card" id="serialCard" hidden></div>
+    </div>
+    <form class="card form reveal" id="bookingForm" novalidate>
+      <label>Patient name<input name="name" required placeholder="e.g. Rahim Uddin" autocomplete="name"></label>
+      <label>Mobile number<input name="phone" required placeholder="01XXXXXXXXX" inputmode="tel" autocomplete="tel"></label>
+      <label>Doctor<select name="doctor" id="bkDoctor" required></select></label>
+      <div class="form-row">
+        <label>Date<input type="date" name="date" id="bkDate" required></label>
+        <label>Time slot<select name="slot" id="bkSlot" required></select></label>
+      </div>
+      <label>Problem / note (optional)<textarea name="note" rows="3" placeholder="Briefly describe your problem"></textarea></label>
+      <p class="form-error" id="bookingError" role="alert"></p>
+      <button class="btn primary full lg" type="submit">Confirm Appointment</button>
+    </form>
+  </div>
+</section>
+
 
 
 </div><!-- /siteView -->
