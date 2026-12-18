@@ -97,7 +97,26 @@ function renderBookingOptions(){
  const date=$("#bkDate");if(date){const t=new Date();date.min=t.toISOString().slice(0,10);if(!date.value)date.value=date.min}
 }
 function renderSite(){applySettings();renderServices();renderDeptFilter();renderDoctors();renderPackages();renderFaqs();renderBookingOptions()}
+
+
+
+
+
+
+function initChrome(){
+ const burger=$("#burger"),nav=$("#navLinks"),toTop=$("#toTop");
+ if(burger)burger.onclick=()=>{const open=nav.classList.toggle("open");burger.setAttribute("aria-expanded",String(open))};
+ $$("#navLinks a").forEach(a=>a.addEventListener("click",()=>nav?.classList.remove("open")));
+ if(toTop)toTop.onclick=()=>window.scrollTo({top:0,behavior:"smooth"});
+ window.addEventListener("scroll",()=>{if(toTop)toTop.classList.toggle("show",window.scrollY>500)},{passive:true});
+ const ds=$("#docSearch");if(ds)ds.addEventListener("input",renderDoctors);
+ $("#deptFilter")?.addEventListener("change",renderDoctors);
+ const year=$("#year");if(year)year.textContent=new Date().getFullYear();
+ const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{threshold:.12});
+ $$(".reveal").forEach(el=>io.observe(el));
+}
 applySettings();
 renderServices();
 renderDeptFilter();
 renderDoctors();
+initChrome();
