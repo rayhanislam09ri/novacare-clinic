@@ -145,6 +145,7 @@ renderServices();
 renderDeptFilter();
 renderDoctors();
 renderPackages();
+renderFaqs();
 renderBookingOptions();
 initBooking();
 initChrome();
