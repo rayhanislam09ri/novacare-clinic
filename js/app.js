@@ -124,6 +124,40 @@ function initBooking(){
   cf.reset();toast("Message sent — we will reply soon")});
 }
 
+const QUICK=["Doctor list & fees","How to book?","Lab test price","Clinic time & address","Emergency number"];
+function botReply(raw){
+ const q=raw.toLowerCase();
+ const doc=doctors.find(d=>q.includes(d.name.replace(/^Dr\.\s*/,"").split(" ")[0].toLowerCase())&&q.length>3);
+ if(/emergency|joruri|ambulance/.test(q))return `🚑 Emergency desk & ambulance run 24/7. Call ${settings.phone} right now.`;
+ if(doc)return `${doc.name} (${doc.dept})\n${doc.degree} · ${doc.exp} years experience\nChamber: ${doc.days}, ${doc.time}\nFee: ${taka(doc.fee)}\nBook from the Appointment section on this page.`;
+ if(/doctor|daktar|fee|visit|chamber/.test(q))return "Our doctors:\n"+doctors.map(d=>`• ${d.name} (${d.dept}) — ${taka(d.fee)}, ${d.days} ${d.time}`).join("\n")+"\n\nTap “Book Appointment” on any doctor card to book.";
+ if(/book|appointment|serial|admission/.test(q))return "Booking is easy: go to the Appointment section, choose doctor, date and time slot, give patient name + mobile — you get a serial number instantly. No advance payment; pay at the front desk.";
+ if(/lab|test|report|diagnostic|blood/.test(q)){const s=services.find(x=>/diagnostic/i.test(x.name));
+  return `🧪 Diagnostics & Lab is open ${s?s.time:"daily"}, tests from ${s?taka(s.fee):"৳300"}. Most reports are ready the same day; summary by SMS, printed copy from front desk. Health packages start at ${taka(PACKAGES[0].price)}.`}
+ if(/package|checkup|screening/.test(q))return "Health packages:\n"+PACKAGES.map(p=>`• ${p.name} — ${taka(p.price)}`).join("\n")+"\nAll include consultant report review.";
+ if(/time|open|close|kokhon|address|location|kothay|where/.test(q))return `📍 Bank Colony, Savar, Dhaka 1340\n🕘 Chamber: Sat–Thu, 9 AM – 9 PM (emergency 24/7)\n☎ ${settings.phone}`;
+ if(/pay|bkash|nagad|card|cash/.test(q))return "We accept cash, debit/credit card and mobile banking (bKash, Nagad, Rocket) at the front desk. Fees are shown before booking — no hidden charges.";
+ if(/service|treatment|department/.test(q))return "Our services:\n"+services.map(s=>`• ${s.name} — from ${taka(s.fee)} (${s.time})`).join("\n");
+ if(/hello|hi|salam|assalamu/.test(q))return "Assalamu alaikum! 👋 I am the NovaCare AI Assistant. Ask me about doctors, fees, booking, lab tests or clinic time.";
+ if(/thank|dhonnobad/.test(q))return "You are welcome! Stay healthy. For anything urgent call "+settings.phone+".";
+ return "I can help with doctors & fees, appointment booking, lab tests, health packages, clinic time/address and emergency number. Please ask in Bangla or English — or call "+settings.phone+".";
+}
+function addMsg(text,who){const box=$("#chatMsgs");const div=document.createElement("div");
+ div.className="msg "+who;div.textContent=text;box.appendChild(div);box.scrollTop=box.scrollHeight}
+function initChat(){
+ const fab=$("#chatFab"),box=$("#chatBox");if(!fab||!box)return;
+ let greeted=false;
+ const open=()=>{box.hidden=false;if(!greeted){greeted=true;
+   addMsg("Assalamu alaikum! 👋 I am the NovaCare AI Assistant. Ask me about doctors, fees, booking or lab tests.","bot")}
+  $("#chatInput")?.focus()};
+ fab.onclick=()=>box.hidden?open():box.hidden=true;
+ $("#chatClose").onclick=()=>box.hidden=true;
+ const heroBtn=$("#heroChatBtn");if(heroBtn)heroBtn.onclick=open;
+ $("#chatQuick").innerHTML=QUICK.map(q=>`<button type="button">${esc(q)}</button>`).join("");
+ $$("#chatQuick button").forEach(b=>b.onclick=()=>{addMsg(b.textContent,"user");setTimeout(()=>addMsg(botReply(b.textContent),"bot"),350)});
+ $("#chatForm").addEventListener("submit",e=>{e.preventDefault();const inp=$("#chatInput"),v=inp.value.trim();if(!v)return;
+  addMsg(v,"user");inp.value="";setTimeout(()=>addMsg(botReply(v),"bot"),400)});
+}
 
 
 
@@ -148,4 +182,5 @@ renderPackages();
 renderFaqs();
 renderBookingOptions();
 initBooking();
+initChat();
 initChrome();
