@@ -227,6 +227,53 @@ function renderAdminDoctors(editId){
  $$("[data-doc-del]").forEach(b=>b.onclick=()=>{doctors=doctors.filter(d=>d.id!==b.dataset.docDel);saveAll();renderAdmin();toast("Doctor deleted")});
 }
 
+function renderAdminServices(editId){
+ const g=$("#adminServices");if(!g)return;
+ const s=services.find(x=>x.id===editId);
+ g.innerHTML=`<form class="admin-form" id="serviceForm">
+  <input type="hidden" name="id" value="${s?esc(s.id):""}">
+  <label>Icon<input name="icon" value="${s?esc(s.icon):"🩺"}"></label>
+  <label>Service name<input name="name" required value="${s?esc(s.name):""}"></label>
+  <label>Fee from (৳)<input name="fee" type="number" min="0" required value="${s?esc(s.fee):""}"></label>
+  <label>Time<input name="time" required value="${s?esc(s.time):""}" placeholder="Daily · 9 AM–9 PM"></label>
+  <label class="wide">Description<input name="desc" value="${s?esc(s.desc):""}"></label>
+  <button class="btn primary" type="submit">${s?"Save Service":"Add Service"}</button></form>`+
+ (services.length?`<div class="table-wrap"><table><thead><tr><th>Service</th><th>Time</th><th>Fee from</th><th>Action</th></tr></thead>
+ <tbody>${services.map(x=>`<tr><td>${esc(x.icon)} ${esc(x.name)}</td><td>${esc(x.time)}</td><td>${taka(x.fee)}</td>
+ <td><div class="row-actions"><button class="btn ghost sm" data-svc-edit="${esc(x.id)}">Edit</button>
+ <button class="btn danger sm" data-svc-del="${esc(x.id)}">Delete</button></div></td></tr>`).join("")}</tbody></table></div>`
+ :`<p class="empty">No services yet.</p>`);
+ $("#serviceForm").addEventListener("submit",e=>{e.preventDefault();const fd=new FormData(e.target);
+  const rec={id:fd.get("id")||uid("s"),icon:String(fd.get("icon")||"🩺"),name:String(fd.get("name")).trim(),
+   fee:Number(fd.get("fee")||0),time:String(fd.get("time")).trim(),desc:String(fd.get("desc")||"").trim()};
+  const i=services.findIndex(x=>x.id===rec.id);if(i>=0)services[i]=rec;else services.push(rec);
+  saveAll();renderAdmin();toast("Service saved")});
+ $$("[data-svc-edit]").forEach(b=>b.onclick=()=>renderAdminServices(b.dataset.svcEdit));
+ $$("[data-svc-del]").forEach(b=>b.onclick=()=>{services=services.filter(x=>x.id!==b.dataset.svcDel);saveAll();renderAdmin();toast("Service deleted")});
+}
+function renderMessages(){
+ const g=$("#adminMessages");if(!g)return;
+ g.innerHTML=messages.length?`<div class="table-wrap"><table><thead><tr><th>From</th><th>Message</th><th>Received</th><th>Action</th></tr></thead>
+ <tbody>${messages.map(m=>`<tr><td>${esc(m.name)}<br><small>${esc(m.contact)}</small></td><td>${esc(m.message)}</td>
+ <td>${esc(new Date(m.created).toLocaleString())}</td>
+ <td><button class="btn danger sm" data-msg-del="${esc(m.id)}">Delete</button></td></tr>`).join("")}</tbody></table></div>`
+ :`<p class="empty">Inbox is empty. Contact-form messages will appear here.</p>`;
+ $$("[data-msg-del]").forEach(b=>b.onclick=()=>{messages=messages.filter(m=>m.id!==b.dataset.msgDel);saveAll();renderAdmin();toast("Message deleted")});
+}
+function renderSettings(){
+ const g=$("#adminSettings");if(!g)return;
+ g.innerHTML=`<form class="admin-form" id="settingsForm">
+  <label class="wide">Announcement bar<input name="announcement" value="${esc(settings.announcement)}"></label>
+  <label>Hotline phone<input name="phone" value="${esc(settings.phone)}"></label>
+  <button class="btn primary" type="submit">Save Settings</button></form>
+  <button class="btn danger sm" id="resetData" type="button">Reset demo data</button>`;
+ $("#settingsForm").addEventListener("submit",e=>{e.preventDefault();const fd=new FormData(e.target);
+  settings={announcement:String(fd.get("announcement")).trim(),phone:String(fd.get("phone")).trim()};
+  saveAll();applySettings();toast("Settings saved — visible on website")});
+ $("#resetData").onclick=()=>{services=DEFAULT_SERVICES;doctors=DEFAULT_DOCTORS;appointments=[];messages=[];
+  settings={announcement:"🩺 Free blood-pressure & diabetes screening every Friday, 9 AM – 12 PM",phone:"+880 1700-000000"};
+  saveAll();renderAdmin();applySettings();toast("Demo data reset")};
+}
 
 function initChrome(){
  const burger=$("#burger"),nav=$("#navLinks"),toTop=$("#toTop");
