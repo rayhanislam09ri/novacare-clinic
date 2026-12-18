@@ -56,6 +56,17 @@ h3{font-size:1.15rem}
 .burger{display:none;border:1px solid var(--line);background:#fff;border-radius:10px;padding:.4rem .7rem;font-size:1.1rem;cursor:pointer}
 
 
+.hero{padding:76px 0 84px;background:radial-gradient(720px 420px at 88% -10%,#cdeeea,transparent 65%),radial-gradient(560px 380px at -10% 110%,#e2f4ef,transparent 60%)}
+.hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:48px;align-items:center}
+.hero-cta{display:flex;gap:14px;flex-wrap:wrap;margin:28px 0 22px}
+.hero-points{list-style:none;display:grid;gap:6px;font-weight:600;color:var(--teal)}
+.hero-card{padding:30px;box-shadow:var(--shadow)}
+.hero-badge{display:inline-block;background:var(--mint);color:var(--teal);font-weight:800;font-size:.82rem;padding:.35rem .8rem;border-radius:999px;margin-bottom:22px}
+.stat-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-bottom:22px}
+.stat-grid strong{display:block;font-family:Fraunces,serif;font-size:2rem;color:var(--teal)}
+.stat-grid span{color:var(--muted);font-size:.9rem}
+.hero-note{background:#f4faf9;border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-bottom:16px;font-weight:600}
+
 
 
 
