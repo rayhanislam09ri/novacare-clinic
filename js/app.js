@@ -159,6 +159,41 @@ function initChat(){
   addMsg(v,"user");inp.value="";setTimeout(()=>addMsg(botReply(v),"bot"),400)});
 }
 
+let adminAuthed=sessionStorage.getItem("nc_admin")==="1";
+function showAdmin(){
+ $("#siteView").hidden=true;$("#adminView").hidden=false;window.scrollTo({top:0});
+ $("#adminLoginForm").hidden=adminAuthed;$("#adminPanel").hidden=!adminAuthed;
+ if(adminAuthed)renderAdmin();
+}
+function showSite(){$("#adminView").hidden=true;$("#siteView").hidden=false;renderSite();window.scrollTo({top:0})}
+function renderStats(){
+ const today=new Date().toISOString().slice(0,10);
+ const cards=[[appointments.length,"Total appointments"],[appointments.filter(a=>a.date===today).length,"Appointments today"],
+  [doctors.length,"Doctors"],[messages.length,"Inbox messages"]];
+ $("#adminStats").innerHTML=cards.map(c=>`<div class="card stat-card"><strong>${c[0]}</strong><span>${c[1]}</span></div>`).join("");
+}
+function renderAppointments(){
+ const g=$("#adminAppointments");
+ g.innerHTML=appointments.length?`<div class="table-wrap"><table><thead><tr><th>Serial</th><th>Patient</th><th>Doctor</th><th>Date / Slot</th><th>Status</th><th>Action</th></tr></thead>
+ <tbody>${appointments.map(a=>`<tr><td>${esc(a.serial)}</td><td>${esc(a.name)}<br><small>${esc(a.phone)}${a.note?" · "+esc(a.note):""}</small></td>
+ <td>${esc(a.doctor)}</td><td>${esc(a.date)}<br>${esc(a.slot)}</td><td><span class="status">${esc(a.status)}</span></td>
+ <td><div class="row-actions"><button class="btn ghost sm" data-appt-status="${esc(a.id)}">${a.status==="Confirmed"?"Mark Pending":"Confirm"}</button>
+ <button class="btn danger sm" data-appt-del="${esc(a.id)}">Delete</button></div></td></tr>`).join("")}</tbody></table></div>`
+ :`<p class="empty">No appointments yet. New online bookings will appear here.</p>`;
+ $$("[data-appt-status]").forEach(b=>b.onclick=()=>{const a=appointments.find(x=>x.id===b.dataset.apptStatus);
+  if(a){a.status=a.status==="Confirmed"?"Pending":"Confirmed";saveAll();renderAdmin()}});
+ $$("[data-appt-del]").forEach(b=>b.onclick=()=>{appointments=appointments.filter(x=>x.id!==b.dataset.apptDel);saveAll();renderAdmin();toast("Appointment deleted")});
+}
+function renderAdmin(){renderStats();renderAppointments();if(typeof renderAdminDoctors!=="undefined")renderAdminDoctors();if(typeof renderAdminServices!=="undefined"){renderAdminServices();renderMessages();renderSettings()}}
+function initAdmin(){
+ $("#openAdmin")?.addEventListener("click",showAdmin);
+ $("#adminBack")?.addEventListener("click",showSite);
+ $("#adminLogout")?.addEventListener("click",()=>{adminAuthed=false;sessionStorage.removeItem("nc_admin");showSite();toast("Logged out")});
+ $("#adminLoginForm")?.addEventListener("submit",e=>{e.preventDefault();
+  if($("#adminPassword").value==="admin123"){adminAuthed=true;sessionStorage.setItem("nc_admin","1");
+   $("#adminLoginError").textContent="";showAdmin();toast("Welcome to NovaCare dashboard")}
+  else $("#adminLoginError").textContent="Wrong password. Try again."});
+}
 
 
 
@@ -183,4 +218,5 @@ renderFaqs();
 renderBookingOptions();
 initBooking();
 initChat();
+initAdmin();
 initChrome();
