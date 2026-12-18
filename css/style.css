@@ -150,3 +150,25 @@ th{color:var(--muted);text-transform:uppercase;font-size:.72rem;letter-spacing:.
 .to-top.show{opacity:1;pointer-events:auto}
 
 
+@media(max-width:980px){
+ .cards-3{grid-template-columns:repeat(2,1fr)}
+ .cards-4{grid-template-columns:repeat(2,1fr)}
+ .hero-grid,.booking-grid{grid-template-columns:1fr}
+ .footer-grid{grid-template-columns:1fr 1fr}
+ .nav{display:none;position:absolute;top:100%;left:0;right:0;background:#fff;flex-direction:column;padding:18px 5%;border-bottom:1px solid var(--line);box-shadow:var(--shadow)}
+ .nav.open{display:flex}
+ .burger{display:block}
+ .hotline{display:none}
+ .admin-form{grid-template-columns:1fr 1fr}
+}
+@media(max-width:600px){
+ .section{padding:58px 0}
+ .cards-3,.cards-4,.form-row,.admin-form{grid-template-columns:1fr}
+ .admin-form .wide{grid-column:span 1}
+ .head-actions .btn{display:none}
+ .footer-grid{grid-template-columns:1fr}
+ .price-card.featured{transform:none}
+ .chat-fab span{display:none}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}.reveal{opacity:1;transform:none}}
+
