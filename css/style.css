@@ -42,6 +42,19 @@ h3{font-size:1.15rem}
 .toast.show{opacity:1;transform:translate(-50%,0)}
 :focus-visible{outline:3px solid rgba(14,147,148,.45);outline-offset:2px}
 
+.announce{background:linear-gradient(90deg,var(--teal),var(--teal2));color:#fff;text-align:center;font-weight:600;font-size:.9rem;padding:.5rem 1rem}
+.site-head{position:sticky;top:0;z-index:100;background:rgba(251,253,253,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.head-in{display:flex;align-items:center;gap:28px;padding:14px 0}
+.logo{display:flex;align-items:center;gap:.65rem;font-family:Fraunces,serif;font-size:1.35rem;font-weight:700;line-height:1.05}
+.logo em{display:block;font-family:Inter,sans-serif;font-style:normal;font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;color:var(--teal2)}
+.logo-mark{display:grid;place-items:center;width:42px;height:42px;border-radius:12px;background:linear-gradient(135deg,var(--teal),var(--teal2));color:#fff;font-size:1.5rem;box-shadow:var(--shadow)}
+.nav{display:flex;gap:24px;margin-left:auto;font-weight:600;font-size:.95rem}
+.nav a:hover{color:var(--teal2)}
+.head-actions{display:flex;align-items:center;gap:14px;margin-left:auto}
+.nav+.head-actions{margin-left:0}
+.hotline{font-weight:800;color:var(--teal);white-space:nowrap}
+.burger{display:none;border:1px solid var(--line);background:#fff;border-radius:10px;padding:.4rem .7rem;font-size:1.1rem;cursor:pointer}
+
 
 
 

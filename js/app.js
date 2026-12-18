@@ -45,4 +45,56 @@ const saveAll=()=>{store.set("services",services);store.set("doctors",doctors);s
 let toastTimer;
 function toast(msg){const t=$("#toast");t.textContent=msg;t.classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.remove("show"),3200)}
 const uid=p=>p+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
-;
+
+function initials(name){return name.replace(/^Dr\.\s*/,"").split(/\s+/).map(w=>w[0]).slice(0,2).join("")}
+function renderServices(){
+ const g=$("#servicesGrid");if(!g)return;
+ g.innerHTML=services.length?services.map(s=>`<article class="card info-card reveal in">
+  <div class="info-icon">${esc(s.icon||"🩺")}</div><h3>${esc(s.name)}</h3><p>${esc(s.desc)}</p>
+  <div class="meta-row"><span>🕘 ${esc(s.time)}</span><span class="fee">from ${taka(s.fee)}</span></div></article>`).join("")
+  :`<p class="empty">No services listed yet.</p>`;
+}
+function renderDoctors(){
+ const g=$("#doctorsGrid");if(!g)return;
+ const q=($("#docSearch")?.value||"").toLowerCase(),dept=$("#deptFilter")?.value||"";
+ const list=doctors.filter(d=>(!dept||d.dept===dept)&&(!q||(d.name+" "+d.dept+" "+d.degree).toLowerCase().includes(q)));
+ g.innerHTML=list.map(d=>`<article class="card info-card reveal in">
+  <div class="doc-avatar">${esc(initials(d.name))}</div><span class="dept-tag">${esc(d.dept)}</span>
+  <h3>${esc(d.name)}</h3><p class="degree">${esc(d.degree)} · ${esc(d.exp)} yrs experience</p><p>${esc(d.bio)}</p>
+  <div class="meta-row"><span>🕘 ${esc(d.days)} · ${esc(d.time)}</span><span class="fee">${taka(d.fee)}</span></div>
+  <button class="btn primary sm" style="margin-top:16px" data-book="${esc(d.id)}">Book Appointment</button></article>`).join("");
+ const empty=$("#doctorsEmpty");if(empty)empty.hidden=list.length>0;
+ $$("[data-book]").forEach(b=>b.onclick=()=>{const sel=$("#bkDoctor");if(sel)sel.value=b.dataset.book;
+  document.querySelector("#booking")?.scrollIntoView({behavior:"smooth"});toast("Doctor selected — complete the booking form")});
+}
+function renderDeptFilter(){
+ const sel=$("#deptFilter");if(!sel)return;const cur=sel.value;
+ sel.innerHTML=`<option value="">All departments</option>`+[...new Set(doctors.map(d=>d.dept))].map(d=>`<option>${esc(d)}</option>`).join("");
+ sel.value=cur;
+}
+function renderPackages(){
+ const g=$("#packagesGrid");if(!g)return;
+ g.innerHTML=PACKAGES.map(p=>`<article class="card price-card reveal in ${p.featured?"featured":""}">
+  ${p.featured?`<span class="dept-tag">Most Popular</span>`:""}<h3>${esc(p.name)}</h3>
+  <div class="price">${taka(p.price)}</div><ul>${p.features.map(f=>`<li>${esc(f)}</li>`).join("")}</ul>
+  <a class="btn ${p.featured?"primary":"outline"} full" href="#booking">Book This Package</a></article>`).join("");
+}
+function renderFaqs(){
+ const g=$("#faqList");if(!g)return;
+ g.innerHTML=FAQS.map((f,i)=>`<div class="faq-item"><button class="faq-q" data-faq="${i}" aria-expanded="false">${esc(f.q)}<span>+</span></button>
+  <div class="faq-a" hidden>${esc(f.a)}</div></div>`).join("");
+ $$("[data-faq]").forEach(b=>b.onclick=()=>{const a=b.nextElementSibling,open=a.hidden;
+  $$(".faq-a").forEach(x=>x.hidden=true);$$("[data-faq]").forEach(x=>{x.setAttribute("aria-expanded","false");x.querySelector("span").textContent="+"});
+  a.hidden=!open;b.setAttribute("aria-expanded",String(open));b.querySelector("span").textContent=open?"−":"+"});
+}
+function applySettings(){
+ const a=$("#announce");if(a)a.textContent=settings.announcement;
+ $$("[data-phone]").forEach(el=>el.textContent=settings.phone);
+}
+function renderBookingOptions(){
+ const sel=$("#bkDoctor");if(sel)sel.innerHTML=doctors.map(d=>`<option value="${esc(d.id)}">${esc(d.name)} — ${esc(d.dept)} (${taka(d.fee)})</option>`).join("");
+ const slot=$("#bkSlot");if(slot)slot.innerHTML=SLOTS.map(s=>`<option>${s}</option>`).join("");
+ const date=$("#bkDate");if(date){const t=new Date();date.min=t.toISOString().slice(0,10);if(!date.value)date.value=date.min}
+}
+function renderSite(){applySettings();renderServices();renderDeptFilter();renderDoctors();renderPackages();renderFaqs();renderBookingOptions()}
+applySettings();
