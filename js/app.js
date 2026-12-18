@@ -119,4 +119,5 @@ applySettings();
 renderServices();
 renderDeptFilter();
 renderDoctors();
+renderPackages();
 initChrome();
