@@ -150,6 +150,33 @@
 
 </div><!-- /siteView -->
 
+<section class="section admin-view" id="adminView" hidden>
+  <div class="wrap">
+    <div class="admin-top">
+      <div><p class="eyebrow">NovaCare Admin</p><h2>Clinic Dashboard</h2></div>
+      <div class="admin-actions">
+        <button class="btn outline sm" id="adminBack" type="button">← Back to Website</button>
+        <button class="btn ghost sm" id="adminLogout" type="button">Log out</button>
+      </div>
+    </div>
+    <form class="card form admin-login" id="adminLoginForm">
+      <h3>Admin login</h3>
+      <p class="lead-sm">Demo password: <code>admin123</code></p>
+      <label>Password<input type="password" id="adminPassword" required autocomplete="current-password"></label>
+      <p class="form-error" id="adminLoginError" role="alert"></p>
+      <button class="btn primary full" type="submit">Open Dashboard</button>
+    </form>
+    <div id="adminPanel" hidden>
+      <div class="grid cards-4" id="adminStats"></div>
+      <div class="admin-block card"><h3>Appointments</h3><div id="adminAppointments"></div></div>
+      <div class="admin-block card"><h3>Doctors</h3><div id="adminDoctors"></div></div>
+      <div class="admin-block card"><h3>Services</h3><div id="adminServices"></div></div>
+      <div class="admin-block card"><h3>Messages / Inbox</h3><div id="adminMessages"></div></div>
+      <div class="admin-block card"><h3>Settings</h3><div id="adminSettings"></div></div>
+    </div>
+  </div>
+</section>
+
 </main>
 
 <footer class="footer">
