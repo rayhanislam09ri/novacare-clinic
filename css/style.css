@@ -172,3 +172,8 @@ th{color:var(--muted);text-transform:uppercase;font-size:.72rem;letter-spacing:.
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}.reveal{opacity:1;transform:none}}
 
+[hidden]{display:none!important}
+.nav-admin{border:2px solid var(--teal);background:var(--mint);color:var(--teal);border-radius:999px;padding:.45rem 1rem;font:inherit;font-weight:800;cursor:pointer}
+.nav-admin:hover{background:var(--teal);color:#fff}
+@media(max-width:980px){.nav .nav-admin{align-self:flex-start;padding:.7rem 1.4rem;font-size:1rem}}
+@media(max-width:600px){.footer{padding-bottom:96px}}

@@ -9,7 +9,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b6e7a'/%3E%3Cpath d='M26 14h12v12h12v12H38v12H26V38H14V26h12z' fill='white'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/style.css?v=2">
 <meta property="og:title" content="NovaCare Clinic — Savar, Dhaka">
 <meta property="og:description" content="Doctor directory, online appointment booking, health packages and 24/7 emergency desk in Savar.">
 <meta property="og:type" content="website">
@@ -24,6 +24,7 @@
     <nav class="nav" id="navLinks" aria-label="Main">
       <a href="#services">Services</a><a href="#doctors">Doctors</a><a href="#packages">Health Packages</a>
       <a href="#booking">Appointment</a><a href="#faq">FAQ</a><a href="#contact">Contact</a>
+      <button class="nav-admin open-admin" type="button">🔐 Admin Panel</button>
     </nav>
     <div class="head-actions">
       <a class="hotline" href="tel:+8801700000000">☎ <span data-phone>+880 1700-000000</span></a>
@@ -188,7 +189,7 @@
     <p>Consultant doctors, diagnostics and 24/7 emergency care for Savar, Ashulia and nearby areas.</p></div>
     <div><h4>Quick Links</h4><a href="#services">Services</a><a href="#doctors">Doctors</a><a href="#packages">Health Packages</a><a href="#booking">Appointment</a></div>
     <div><h4>Contact</h4><p>Bank Colony, Savar, Dhaka 1340<br><span data-phone>+880 1700-000000</span><br>care@novacare-clinic.example</p></div>
-    <div><h4>Management</h4><button class="btn outline sm" id="openAdmin" type="button">Admin Panel</button>
+    <div><h4>Management</h4><button class="btn primary open-admin" id="openAdmin" type="button">🔐 Open Admin Panel</button>
     <p class="foot-note">Staff only — manage doctors, services, appointments and messages.</p></div>
   </div>
   <div class="wrap foot-bottom">© <span id="year"></span> NovaCare Clinic. All rights reserved.</div>
@@ -207,6 +208,6 @@
 <button class="to-top" id="toTop" aria-label="Back to top">↑</button>
 
 <div class="toast" id="toast" role="status"></div>
-<script src="js/app.js"></script>
+<script src="js/app.js?v=2"></script>
 </body>
 </html>

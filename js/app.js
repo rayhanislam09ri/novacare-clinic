@@ -159,7 +159,7 @@ function initChat(){
   addMsg(v,"user");inp.value="";setTimeout(()=>addMsg(botReply(v),"bot"),400)});
 }
 
-let adminAuthed=sessionStorage.getItem("nc_admin")==="1";
+let adminAuthed=false;try{adminAuthed=sessionStorage.getItem("nc_admin")==="1"}catch(e){}
 function showAdmin(){
  $("#siteView").hidden=true;$("#adminView").hidden=false;window.scrollTo({top:0});
  $("#adminLoginForm").hidden=adminAuthed;$("#adminPanel").hidden=!adminAuthed;
@@ -186,11 +186,11 @@ function renderAppointments(){
 }
 function renderAdmin(){renderStats();renderAppointments();if(typeof renderAdminDoctors!=="undefined")renderAdminDoctors();if(typeof renderAdminServices!=="undefined"){renderAdminServices();renderMessages();renderSettings()}}
 function initAdmin(){
- $("#openAdmin")?.addEventListener("click",showAdmin);
+ $$(".open-admin").forEach(b=>b.addEventListener("click",()=>{$("#navLinks")?.classList.remove("open");showAdmin()}));
  $("#adminBack")?.addEventListener("click",showSite);
- $("#adminLogout")?.addEventListener("click",()=>{adminAuthed=false;sessionStorage.removeItem("nc_admin");showSite();toast("Logged out")});
+ $("#adminLogout")?.addEventListener("click",()=>{adminAuthed=false;try{sessionStorage.removeItem("nc_admin")}catch(e){}showSite();toast("Logged out")});
  $("#adminLoginForm")?.addEventListener("submit",e=>{e.preventDefault();
-  if($("#adminPassword").value==="admin123"){adminAuthed=true;sessionStorage.setItem("nc_admin","1");
+  if($("#adminPassword").value.trim()==="admin123"){adminAuthed=true;try{sessionStorage.setItem("nc_admin","1")}catch(e){}
    $("#adminLoginError").textContent="";showAdmin();toast("Welcome to NovaCare dashboard")}
   else $("#adminLoginError").textContent="Wrong password. Try again."});
 }
