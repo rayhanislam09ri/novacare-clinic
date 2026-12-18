@@ -98,6 +98,31 @@ function renderBookingOptions(){
 }
 function renderSite(){applySettings();renderServices();renderDeptFilter();renderDoctors();renderPackages();renderFaqs();renderBookingOptions()}
 
+function initBooking(){
+ const form=$("#bookingForm");if(!form)return;
+ form.addEventListener("submit",e=>{e.preventDefault();
+  const fd=new FormData(form),name=String(fd.get("name")||"").trim(),phone=String(fd.get("phone")||"").trim();
+  const err=$("#bookingError");
+  if(name.length<3){err.textContent="Please enter the patient name.";return}
+  if(!/^01[3-9]\d{8}$/.test(phone.replace(/[\s-]/g,""))){err.textContent="Please enter a valid 11-digit mobile number (01XXXXXXXXX).";return}
+  err.textContent="";
+  const doc=doctors.find(d=>d.id===fd.get("doctor"))||doctors[0];
+  const serial="NC-"+String(appointments.length+101);
+  const appt={id:uid("a"),serial,name,phone,doctor:doc?doc.name:"",doctorId:doc?doc.id:"",date:fd.get("date"),slot:fd.get("slot"),note:String(fd.get("note")||"").trim(),status:"Pending",created:new Date().toISOString()};
+  appointments.unshift(appt);saveAll();
+  const card=$("#serialCard");card.hidden=false;
+  card.innerHTML=`<p>✅ Appointment confirmed</p><strong>Serial: ${esc(serial)}</strong>
+   <p>${esc(name)} · ${esc(appt.doctor)}<br>${esc(appt.date)} at ${esc(appt.slot)} · Fee ${doc?taka(doc.fee):""} (pay at front desk)</p>`;
+  toast("Appointment booked — serial "+serial);form.reset();renderBookingOptions();
+ });
+ const cf=$("#contactForm");if(!cf)return;
+ cf.addEventListener("submit",e=>{e.preventDefault();const fd=new FormData(cf);
+  const name=String(fd.get("name")||"").trim(),contact=String(fd.get("contact")||"").trim(),message=String(fd.get("message")||"").trim();
+  const err=$("#contactError");
+  if(name.length<2||contact.length<5||message.length<4){err.textContent="Please fill name, contact and message properly.";return}
+  err.textContent="";messages.unshift({id:uid("m"),name,contact,message,created:new Date().toISOString()});saveAll();
+  cf.reset();toast("Message sent — we will reply soon")});
+}
 
 
 
@@ -121,4 +146,5 @@ renderDeptFilter();
 renderDoctors();
 renderPackages();
 renderBookingOptions();
+initBooking();
 initChrome();
